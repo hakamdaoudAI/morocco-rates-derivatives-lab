@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "morocco-rates-derivatives-lab"
+version = "0.1.0"
+description = "Yield curve bootstrapping, Nelson-Siegel calibration, Black-Scholes and Monte Carlo pricing, and scenario stress tests on synthetic inputs."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Daoud Hakam" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rates_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
